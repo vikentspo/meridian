@@ -1,0 +1,31 @@
+{
+  "method": "median of repeats. JSON writes one file per listing and scans the directory. sqlite_row commits each listing, including its payload bytes. sqlite_batch commits 200 listings per transaction into the same database and then reads asset_latest. SQLite uses WAL and synchronous=NORMAL. JSON writes are not fsynced.",
+  "n": 8000,
+  "assets": 400,
+  "repeats": 3,
+  "hardware": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "logical_cpus": 4,
+    "meminfo": "MemTotal:       16387320 kB"
+  },
+  "json_files": {
+    "write_s": 0.261421,
+    "read_s": 0.095854
+  },
+  "sqlite_row": {
+    "write_s": 1.026602,
+    "read_latest_s": 0.001403,
+    "rescan_s": 0.031803
+  },
+  "sqlite_batch": {
+    "write_s": 0.431707,
+    "read_latest_s": 0.00151,
+    "rescan_s": 0.032461
+  },
+  "batch_rows_per_s": 18531.1,
+  "json_over_batch_write_plus_read": 0.82,
+  "row_over_batch_write": 2.38,
+  "rescan_over_latest_read": 21.5
+}

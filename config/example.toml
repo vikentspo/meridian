@@ -1,0 +1,61 @@
+# Safe to publish. Tokens are read from the environment, never from this file.
+
+[storage]
+path = "var/meridian.sqlite"
+snapshot_dir = "var/snapshots"
+
+[pipeline]
+workers = 4
+queue_size = 2
+page_size = 50
+deadline_seconds = 30
+
+[screen]
+lookback_days = 21
+min_evidence_types = 3
+reading_list_limit = 7
+
+[heat]
+lookback_days = 10
+fresh_hours = 36
+points_fresh = 45
+points_listed = 20
+points_note = 35
+points_two_sided = 20
+points_one_sided = 8
+card_cap = 12
+display = 6
+
+[budgets.market]
+run = 300
+daily = 1000
+
+[budgets.social]
+run = 300
+daily = 1000
+
+[budgets.chain]
+run = 300
+daily = 1000
+
+[budgets.news]
+run = 100
+daily = 300
+
+[budgets.http]
+run = 0
+daily = 0
+
+[retry]
+attempts = 3
+base_seconds = 0.2
+max_seconds = 5
+
+[run]
+sample = true
+fixture_path = ""
+
+[http]
+enabled = false
+base_url = "https://example.invalid/market"
+token_env = "MERIDIAN_MARKET_TOKEN"

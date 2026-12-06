@@ -1,0 +1,6 @@
+services:
+  meridian:
+    build: .
+    command: ["demo", "--out", "/data"]
+    volumes:
+      - ./var/docker-demo:/data
